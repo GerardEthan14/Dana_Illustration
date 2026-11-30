@@ -76,9 +76,11 @@
       <p class="eyebrow">Already 22 members</p>
       <h1>Le Refuge Club</h1>
       <p class="club-lead">Much more than a simple letter: every month, a wild animal from around the world arrives at your door, through a unique collection of illustrated stationery and a carefully written letter to learn all about it.</p>
-      <p class="club-note">Sign-ups for the December letter close tonight at midnight. After that, your subscription starts with the January letter.</p>
+      <p class="club-note" id="club-month-note">Sign-ups for the December letter close tonight at midnight. After that, your subscription starts with the January letter.</p>
+      <script>if(Date.now()>=Date.parse('2026-11-30T23:00:00Z'))document.getElementById('club-month-note').textContent='Your subscription starts with the January letter.';</script>
     </div>
-    <img src="../photo/refuge-club-ours-polaire.jpg" width="1100" height="1275" alt="The Refuge Club letter for December 2026, the polar bear: an A5 print, two stickers, a collectible card and an illustrated letter in a kraft envelope">
+    <img id="club-visual" src="../photo/refuge-club-ours-polaire.jpg" width="1100" height="1275" alt="The Refuge Club letter for December 2026, the polar bear: an A5 print, two stickers, a collectible card and an illustrated letter in a kraft envelope">
+    <script>/* le 1er décembre 2026 à minuit (Bruxelles), la page passe au courrier de janvier */if(Date.now()>=Date.parse('2026-11-30T23:00:00Z')){var v=document.getElementById('club-visual');v.src='../photo/refuge-club-janvier.jpg';v.alt='The next Refuge Club animal is coming soon: January 2027 letter';v.height=1276;}</script>
   </section>
 
   <div class="club-band"><section class="club-wrap club-sec" id="formules" data-club-products>
