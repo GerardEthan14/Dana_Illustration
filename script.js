@@ -428,7 +428,8 @@ function buildClubButtons(root, ui) {
       }
       var btn = card.querySelector('[data-club-buy]');
       if (p.onlineStoreUrl) {
-        btn.href = p.onlineStoreUrl;
+        // la boutique devine le pays seule (parfois mal) : on lui donne celui du site, pour garder le même prix
+        btn.href = p.onlineStoreUrl + (SHOP_COUNTRY ? (p.onlineStoreUrl.indexOf('?') < 0 ? '?' : '&') + 'country=' + SHOP_COUNTRY : '');
       } else {
         btn.addEventListener('click', function (e) { e.preventDefault(); openProductModal(ui, p.id); });
       }
