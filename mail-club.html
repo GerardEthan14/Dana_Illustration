@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f%5B%5D=bevellier@400,500,700&f%5B%5D=comico@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=64">
 </head>
 <body class="page-mailclub">
   <!-- Google Tag Manager (noscript) -->
@@ -88,7 +88,7 @@
     <!-- l'onglet « à offrir » s'affiche dès que les produits cadeau existent dans Shopify (script.js) -->
     <div class="club-tabs" role="tablist" hidden>
       <button type="button" role="tab" aria-selected="true" data-tab="moi">Pour moi</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="offrir">Plusieurs mois ou à offrir</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="offrir">Plusieurs mois ou à offrir <span class="club-flag">Jusqu'à -10 %</span></button>
     </div>
     <div class="club-plans" data-panel="moi">
       <article class="club-plan is-main" data-club-handle="refuge-club">
@@ -111,6 +111,7 @@
         <p class="eyebrow">Complet · plusieurs mois</p>
         <h3>Le Grand Protégé</h3>
         <p class="club-price"><span data-club-price></span></p>
+        <p class="club-save">Jusqu'à -10 % · 12 mois : plus d'un mois offert</p>
         <ul><li>3, 6 ou 12 mois, payés en une fois</li><li>Sans renouvellement automatique</li><li>Pour toi, ou à offrir avec une carte cadeau illustrée</li></ul>
         <a class="btn btn-pill" href="#formules" data-club-buy>Choisir ma durée</a>
       </article>
@@ -118,6 +119,7 @@
         <p class="eyebrow">Petit format · plusieurs mois</p>
         <h3>Le Petit Protégé</h3>
         <p class="club-price"><span data-club-price></span></p>
+        <p class="club-save">Jusqu'à -10 % · 12 mois : plus d'un mois offert</p>
         <ul><li>3, 6 ou 12 mois, payés en une fois</li><li>Sans renouvellement automatique</li><li>Pour toi, ou à offrir avec une carte cadeau illustrée</li></ul>
         <a class="btn btn-ghost" href="#formules" data-club-buy>Choisir ma durée</a>
       </article>

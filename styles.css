@@ -1624,6 +1624,8 @@ em {
 .club-tabs { display: inline-flex; border: 1px solid var(--green-dark); border-radius: var(--radius-pill); padding: 0.25rem; margin-bottom: 2rem; }
 .club-tabs button { border: 0; background: none; padding: 0.6rem 1.3rem; border-radius: var(--radius-pill); font-size: 0.95rem; color: var(--green-dark); }
 .club-tabs button[aria-selected="true"] { background: var(--green-dark); color: var(--cream); }
+.club-flag { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--orange); color: #fff; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.club-save { color: var(--olive); font-weight: 600; font-size: 0.95rem; }
 .club-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; max-width: 60rem; }
 .club-plan { background: var(--cream-warm); border: 1px solid var(--border); padding: 2rem; display: flex; flex-direction: column; gap: 0.9rem; }
 .club-plan.is-main { border: 2px solid var(--green-dark); }
