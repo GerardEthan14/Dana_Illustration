@@ -428,103 +428,6 @@ em {
 }
 
 /* ============================================
-   Accès rapides (pastilles reliées en pointillés, centrées)
-   ============================================ */
-.quick-links {
-  padding: 3.5rem 1.5rem 3rem;
-}
-
-.quick-row {
-  position: relative;
-  max-width: 70rem;
-  margin: 0 auto;
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-/* le fil pointillé qui relie les pastilles */
-.quick-row::before {
-  content: '';
-  position: absolute;
-  left: -3.5rem;
-  right: -3.5rem;
-  top: 3.4rem;
-  border-top: 2.5px dashed var(--ink);
-  opacity: 0.6;
-  z-index: 0;
-  /* le trait s'estompe avant et après la rangée */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%);
-}
-
-.quick-item {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-  text-align: center;
-}
-
-.quick-btn {
-  display: grid;
-  place-items: center;
-  width: 6.8rem;
-  height: 6.8rem;
-  border-radius: 50%;
-  background: var(--pastille, var(--orange));
-  border: 2.5px solid var(--ink);
-  color: var(--pastille-ink, var(--cream));
-  box-shadow: 0 8px 0 -2px rgba(31, 30, 28, 0.16);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
-}
-
-.quick-btn svg { width: 2.8rem; height: 2.8rem; }
-
-/* une couleur de la charte par pastille */
-.quick-item:nth-child(1) .quick-btn { --pastille: var(--olive); }
-.quick-item:nth-child(2) .quick-btn { --pastille: var(--green-light); --pastille-ink: var(--green-dark); }
-.quick-item:nth-child(3) .quick-btn { --pastille: var(--green-dark); }
-.quick-item:nth-child(4) .quick-btn { --pastille: var(--orange); }
-.quick-item.is-club .quick-btn { --pastille: #F2B544; --pastille-ink: var(--ink); }
-
-a.quick-btn:hover,
-a.quick-btn:focus-visible {
-  transform: translateY(-6px) rotate(-3deg);
-  box-shadow: 0 14px 0 -2px rgba(31, 30, 28, 0.18);
-  filter: saturate(1.15);
-}
-
-.quick-label {
-  font-family: 'Bevellier', 'Jost', sans-serif;
-  font-size: 0.98rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--ink);
-  line-height: 1.25;
-  max-width: 11rem;
-}
-
-/* pastilles pas encore actives */
-.quick-item.is-soon .quick-btn { cursor: default; opacity: 0.55; }
-.quick-item.is-soon .quick-label { opacity: 0.6; }
-.quick-item.is-soon::after {
-  content: 'bientôt';
-  font-family: 'Jost', sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--orange);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.quick-item.is-soon:hover::after { opacity: 1; }
-
-/* ============================================
    Le Refuge Club
    ============================================ */
 .refuge-club {
@@ -2253,13 +2156,6 @@ a.quick-btn:focus-visible {
    Responsive
    ============================================ */
 @media (max-width: 720px) {
-  /* les pastilles passent 2 par ligne (la 5e centrée), sans le fil pointillé */
-  .quick-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 0; }
-  .quick-item { flex: 0 0 50%; }
-  .quick-row::before { display: none; }
-  .quick-btn { width: 5.4rem; height: 5.4rem; }
-  .quick-btn svg { width: 2.1rem; height: 2.1rem; }
-  .quick-label { font-size: 0.88rem; }
   .site-header { padding: 0.9rem 1.25rem 1.15rem; }
   .header-cut { left: 1rem; right: 1rem; }
   .header-cut-line { flex-basis: 84%; }
