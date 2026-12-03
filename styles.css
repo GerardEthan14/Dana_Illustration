@@ -1621,6 +1621,10 @@ em {
 .club-sec { padding-block: 4.5rem; }
 .club-sec h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0.4rem 0 2rem; }
 .club-flag { display: inline-block; margin-left: 0.3rem; padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--orange); color: #fff; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.club-tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--green-dark); border-radius: var(--radius-pill); padding: 0.25rem; margin-bottom: 1.8rem; }
+.club-tabs button { border: 0; background: none; padding: 0.6rem 1.3rem; border-radius: var(--radius-pill); font-size: 0.95rem; color: var(--green-dark); cursor: pointer; }
+.club-tabs button[aria-selected="true"] { background: var(--green-dark); color: var(--cream); }
+.club-compare[hidden] { display: none; }
 .club-compare { max-width: 62rem; }
 .club-compare table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .club-compare th, .club-compare td { padding: 1.1rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }

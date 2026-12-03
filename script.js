@@ -460,6 +460,14 @@ function buildClubButtons(root, ui) {
   });
 }
 
+// Onglets « Abonnement mensuel » / « Plusieurs mois » de la page du Refuge Club
+document.querySelectorAll('.club-tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.club-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+  });
+});
+
 function buildTagShop(root, ui) {
   var kidsOnly = root.getAttribute('data-collection') === KIDS_COLLECTION;
   root.innerHTML = '<p class="shop-loading">' + t('Chargement de la boutique…') + '</p>';
