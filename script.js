@@ -431,8 +431,8 @@ function buildClubButtons(root, ui) {
       var p = prod[cell.getAttribute('data-club-handle')];
       var name = cell.getAttribute('data-club-variant');
       var v = p && name ? p.variants.nodes.filter(function (x) { return x.title === name; })[0] : null;
-      var row = cell.closest('tr');
-      if (!p || (name && !v)) { if (name) row.hidden = true; else cell.classList.add('is-off'); return; }
+      var row = cell.closest('[data-months]');
+      if (!p || (name && !v)) { if (name) { row.hidden = true; row.removeAttribute('data-months'); } else cell.classList.add('is-off'); return; }
       var amount = Number(v ? v.price.amount : p.priceRange.minVariantPrice.amount);
       cell.querySelector('[data-club-price]').textContent = money(amount);
       var months = Number(row.getAttribute('data-months') || 1);
@@ -465,6 +465,15 @@ document.querySelectorAll('.club-tabs button').forEach(function (b) {
   b.addEventListener('click', function () {
     document.querySelectorAll('.club-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
     document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+  });
+});
+
+// Choix de la durée (3, 6 ou 12 mois) dans l'onglet « Plusieurs mois »
+document.querySelectorAll('.club-pills button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var panel = b.closest('.club-multi');
+    panel.querySelectorAll('.club-pills button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    panel.querySelectorAll('.club-offer').forEach(function (o) { o.hidden = o.getAttribute('data-months') !== b.getAttribute('data-months-pick'); });
   });
 });
 

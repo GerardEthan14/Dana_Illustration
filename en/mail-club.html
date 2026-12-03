@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f%5B%5D=bevellier@400,500,700&f%5B%5D=comico@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=66">
+  <link rel="stylesheet" href="../styles.css?v=67">
 </head>
 <body class="page-mailclub">
   <!-- Google Tag Manager (noscript) -->
@@ -99,17 +99,20 @@
         </tbody>
       </table>
     </div>
-    <div class="club-compare" data-panel="plus" hidden>
-      <table>
-        <thead>
-          <tr><th scope="col" class="club-dur">Duration</th><th scope="col" class="is-main"><span class="eyebrow">Full</span><span class="club-name">Le Grand Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li><li>1 collectible card</li><li>1 illustrated letter about the animal of the month</li></ul></th><th scope="col"><span class="eyebrow">Small format</span><span class="club-name">Le Petit Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li></ul></th></tr>
-        </thead>
-        <tbody>
-          <tr data-months="3"><th scope="row">3 months<small>Paid at once</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="3 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="3 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
-          <tr data-months="6"><th scope="row">6 months<small>Paid at once</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="6 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="6 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
-          <tr data-months="12" class="is-best"><th scope="row">12 months<small>Paid at once · more than one month free</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="12 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="12 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
-        </tbody>
-      </table>
+    <div class="club-multi" data-panel="plus" hidden>
+      <div class="club-pills" role="group" aria-label="Duration"><button type="button" aria-pressed="false" data-months-pick="3">3 months</button><button type="button" aria-pressed="false" data-months-pick="6">6 months</button><button type="button" aria-pressed="true" data-months-pick="12">12 months</button></div>
+      <div class="club-picks">
+        <article class="club-pick is-main"><span class="eyebrow">Full</span><span class="club-name">Le Grand Protégé</span>
+          <div class="club-offer" data-months="3" data-club-handle="offrir-grand-protege" data-club-variant="3 mois" data-club-base="refuge-club" hidden><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></div>
+          <div class="club-offer" data-months="6" data-club-handle="offrir-grand-protege" data-club-variant="6 mois" data-club-base="refuge-club" hidden><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></div>
+          <div class="club-offer" data-months="12" data-club-handle="offrir-grand-protege" data-club-variant="12 mois" data-club-base="refuge-club"><span class="club-ribbon">More than one month free</span><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></div>
+        </article>
+        <article class="club-pick"><span class="eyebrow">Small format</span><span class="club-name">Le Petit Protégé</span>
+          <div class="club-offer" data-months="3" data-club-handle="offrir-petit-protege" data-club-variant="3 mois" data-club-base="refuge-club-enfant" hidden><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></div>
+          <div class="club-offer" data-months="6" data-club-handle="offrir-petit-protege" data-club-variant="6 mois" data-club-base="refuge-club-enfant" hidden><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></div>
+          <div class="club-offer" data-months="12" data-club-handle="offrir-petit-protege" data-club-variant="12 mois" data-club-base="refuge-club-enfant"><span class="club-ribbon">More than one month free</span><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></div>
+        </article>
+      </div>
     </div>
     <p class="club-note">Multi-month plans are paid at once and do not renew. <strong>Every plan can be given as a gift</strong>: simply enter the recipient’s address at delivery.</p>
   </section></div>
@@ -143,7 +146,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=56" defer></script>
+  <script src="../script.js?v=57" defer></script>
 
 </body>
 </html>
