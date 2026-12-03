@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f%5B%5D=bevellier@400,500,700&f%5B%5D=comico@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=64">
+  <link rel="stylesheet" href="../styles.css?v=66">
 </head>
 <body class="page-mailclub">
   <!-- Google Tag Manager (noscript) -->
@@ -74,8 +74,8 @@
     <div>
       <p class="eyebrow">Already 32 members</p>
       <h1>Le Refuge Club</h1>
-      <p class="club-lead">Much more than a simple letter: every month, a wild animal from around the world arrives at your door, through a unique collection of illustrated stationery and a carefully written letter to learn all about it.</p>
-      <p class="club-note" id="club-month-note">Sign-ups for the December letter close tonight at midnight. After that, your subscription starts with the January letter.</p>
+      <p class="club-lead">Much more than a simple letter: every month, a wild animal arrives at your door, through a unique collection of illustrated stationery and a carefully written letter to learn all about it.</p>
+      <p class="club-note" id="club-month-note">Your subscription starts with the January letter.</p>
       <script>if(Date.now()>=Date.parse('2026-11-30T23:00:00Z'))document.getElementById('club-month-note').textContent='Your subscription starts with the January letter.';</script>
     </div>
     <img id="club-visual" src="../photo/refuge-club-ours-polaire.jpg" width="1100" height="1275" alt="The Refuge Club letter for December 2026, the polar bear: an A5 print, two stickers, a collectible card and an illustrated letter in a kraft envelope">
@@ -85,46 +85,33 @@
   <div class="club-band"><section class="club-wrap club-sec" id="formules" data-club-products>
     <p class="eyebrow">The plans</p>
     <h2>Choose your adoption</h2>
-    <!-- l'onglet « à offrir » s'affiche dès que les produits cadeau existent dans Shopify (script.js) -->
-    <div class="club-tabs" role="tablist" hidden>
-      <button type="button" role="tab" aria-selected="true" data-tab="moi">For me</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="offrir">Several months or as a gift <span class="club-flag">Up to -10%</span></button>
+    <div class="club-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="mois">Monthly subscription</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="plus">Several months</button>
     </div>
-    <div class="club-plans" data-panel="moi">
-      <article class="club-plan is-main" data-club-handle="refuge-club">
-        <p class="eyebrow">Full</p>
-        <h3>Le Grand Protégé</h3>
-        <p class="club-price"><span data-club-price>11,99&nbsp;€</span> <small>/ month</small></p>
-        <ul><li>1 exclusive A5 print</li><li>2 stickers</li><li>1 collectible card</li><li>1 illustrated letter to learn more about the animal of the month</li></ul>
-        <a class="btn btn-pill" href="#formules" data-club-buy>Adopt Le Grand Protégé</a>
-      </article>
-      <article class="club-plan" data-club-handle="refuge-club-enfant">
-        <p class="eyebrow">Small format</p>
-        <h3>Le Petit Protégé</h3>
-        <p class="club-price"><span data-club-price>8,99&nbsp;€</span> <small>/ month</small></p>
-        <ul><li>1 exclusive A5 print</li><li>2 stickers</li></ul>
-        <a class="btn btn-ghost" href="#formules" data-club-buy>Adopt Le Petit Protégé</a>
-      </article>
+    <div class="club-compare" data-panel="mois">
+      <table>
+        <thead>
+          <tr><th scope="col" class="club-dur">Duration</th><th scope="col" class="is-main"><span class="eyebrow">Full</span><span class="club-name">Le Grand Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li><li>1 collectible card</li><li>1 illustrated letter about the animal of the month</li></ul></th><th scope="col"><span class="eyebrow">Small format</span><span class="club-name">Le Petit Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li></ul></th></tr>
+        </thead>
+        <tbody>
+          <tr data-months="1"><th scope="row">Every month<small>No commitment, cancel at any time</small></th><td data-club-handle="refuge-club"><span class="club-now" data-club-price>11,99&nbsp;€</span><small>per month</small><a class="btn btn-pill" href="#formules" data-club-buy>Adopt</a></td><td data-club-handle="refuge-club-enfant"><span class="club-now" data-club-price>9,99&nbsp;€</span><small>per month</small><a class="btn btn-ghost" href="#formules" data-club-buy>Adopt</a></td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="club-plans" data-panel="offrir" hidden>
-      <article class="club-plan is-main" data-club-handle="offrir-grand-protege" data-club-from>
-        <p class="eyebrow">Full · several months</p>
-        <h3>Le Grand Protégé</h3>
-        <p class="club-price"><span data-club-price></span></p>
-        <p class="club-save">Up to -10% · 12 months: more than one month free</p>
-        <ul><li>3, 6 or 12 months, paid at once</li><li>No automatic renewal</li><li>For you, or as a gift with an illustrated gift card</li></ul>
-        <a class="btn btn-pill" href="#formules" data-club-buy>Choose my duration</a>
-      </article>
-      <article class="club-plan" data-club-handle="offrir-petit-protege" data-club-from>
-        <p class="eyebrow">Small format · several months</p>
-        <h3>Le Petit Protégé</h3>
-        <p class="club-price"><span data-club-price></span></p>
-        <p class="club-save">Up to -10% · 12 months: more than one month free</p>
-        <ul><li>3, 6 or 12 months, paid at once</li><li>No automatic renewal</li><li>For you, or as a gift with an illustrated gift card</li></ul>
-        <a class="btn btn-ghost" href="#formules" data-club-buy>Choose my duration</a>
-      </article>
+    <div class="club-compare" data-panel="plus" hidden>
+      <table>
+        <thead>
+          <tr><th scope="col" class="club-dur">Duration</th><th scope="col" class="is-main"><span class="eyebrow">Full</span><span class="club-name">Le Grand Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li><li>1 collectible card</li><li>1 illustrated letter about the animal of the month</li></ul></th><th scope="col"><span class="eyebrow">Small format</span><span class="club-name">Le Petit Protégé</span><ul><li>1 exclusive A5 print</li><li>2 stickers</li></ul></th></tr>
+        </thead>
+        <tbody>
+          <tr data-months="3"><th scope="row">3 months<small>Paid at once</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="3 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="3 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
+          <tr data-months="6"><th scope="row">6 months<small>Paid at once</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="6 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="6 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
+          <tr data-months="12" class="is-best"><th scope="row">12 months<small>Paid at once · more than one month free</small></th><td data-club-handle="offrir-grand-protege" data-club-variant="12 mois" data-club-base="refuge-club"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-pill" href="#formules" data-club-buy>Choose</a></td><td data-club-handle="offrir-petit-protege" data-club-variant="12 mois" data-club-base="refuge-club-enfant"><s data-club-was></s><span class="club-now" data-club-price></span><small data-club-per></small><a class="btn btn-ghost" href="#formules" data-club-buy>Choose</a></td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="club-note">No commitment, cancel at any time.</p>
+    <p class="club-note">Multi-month plans are paid at once and do not renew. <strong>Every plan can be given as a gift</strong>: simply enter the recipient’s address at delivery.</p>
   </section></div>
 
   <section class="club-wrap club-sec">
@@ -156,7 +143,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=54" defer></script>
+  <script src="../script.js?v=56" defer></script>
 
 </body>
 </html>
