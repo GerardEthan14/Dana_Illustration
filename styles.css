@@ -1620,21 +1620,25 @@ em {
 .club-band { background: var(--cream); border-block: 1px solid var(--border); }
 .club-sec { padding-block: 4.5rem; }
 .club-sec h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0.4rem 0 2rem; }
-.club-tabs[hidden], .club-plans[hidden], .club-plan[hidden] { display: none; }
-.club-tabs { display: inline-flex; border: 1px solid var(--green-dark); border-radius: var(--radius-pill); padding: 0.25rem; margin-bottom: 2rem; }
-.club-tabs button { border: 0; background: none; padding: 0.6rem 1.3rem; border-radius: var(--radius-pill); font-size: 0.95rem; color: var(--green-dark); }
-.club-tabs button[aria-selected="true"] { background: var(--green-dark); color: var(--cream); }
-.club-flag { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--orange); color: #fff; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-.club-save { color: var(--olive); font-weight: 600; font-size: 0.95rem; }
-.club-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; max-width: 60rem; }
-.club-plan { background: var(--cream-warm); border: 1px solid var(--border); padding: 2rem; display: flex; flex-direction: column; gap: 0.9rem; }
-.club-plan.is-main { border: 2px solid var(--green-dark); }
-.club-plan h3 { font-family: 'Bevellier', 'Jost', sans-serif; font-size: 1.7rem; color: var(--green-dark); }
-.club-price { font-family: 'Bevellier', 'Jost', sans-serif; font-size: 2.1rem; }
-.club-price small { font-family: 'Jost', sans-serif; font-size: 0.95rem; color: var(--muted); }
-.club-plan ul { padding-left: 1.2rem; color: var(--muted); line-height: 1.8; flex: 1; }
-.club-plan li::marker { color: var(--orange); }
-.club-plan .btn { text-align: center; }
+.club-flag { display: inline-block; margin-left: 0.3rem; padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--orange); color: #fff; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.club-compare { max-width: 62rem; }
+.club-compare table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.club-compare th, .club-compare td { padding: 1.1rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.club-compare thead th { vertical-align: bottom; }
+.club-compare .club-dur { width: 26%; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.club-compare thead th.is-main, .club-compare td:nth-child(2) { background: var(--cream-warm); }
+.club-name { display: block; font-family: 'Bevellier', 'Jost', sans-serif; font-size: 1.35rem; color: var(--green-dark); margin: 0.2rem 0 0.5rem; }
+.club-compare thead ul { padding-left: 1.1rem; margin: 0; color: var(--muted); font-size: 0.88rem; font-weight: 400; line-height: 1.6; }
+.club-compare thead li::marker { color: var(--orange); }
+.club-compare tbody th { font-family: 'Bevellier', 'Jost', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--green-dark); }
+.club-compare tbody th small { display: block; margin-top: 0.2rem; font-family: 'Jost', sans-serif; font-size: 0.82rem; color: var(--muted); }
+.club-compare td s { display: block; color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
+.club-now { display: block; font-family: 'Bevellier', 'Jost', sans-serif; font-size: 1.5rem; color: var(--ink); }
+.club-compare td small { display: block; color: var(--muted); font-size: 0.82rem; min-height: 1.2em; }
+.club-compare td .btn { margin-top: 0.7rem; padding: 0.55rem 1.1rem; font-size: 0.88rem; text-align: center; }
+.club-compare tr.is-best th, .club-compare tr.is-best td { border-bottom: 2px solid var(--green-dark); }
+.club-compare td.is-off > * { visibility: hidden; }
+.club-compare tr[hidden] { display: none; }
 .club-note { color: var(--muted); font-size: 0.92rem; margin-top: 1.2rem; }
 .club-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: club-step; }
 .club-step { border-top: 2px solid var(--green-dark); padding-top: 1.1rem; }
@@ -1647,7 +1651,14 @@ em {
 .club-faq details p { color: var(--muted); line-height: 1.7; margin-top: 0.6rem; }
 @media (max-width: 860px) {
   .club-wrap { padding-inline: 1.25rem; }
-  .club-hero, .club-plans, .club-steps { grid-template-columns: 1fr; }
+  .club-hero, .club-steps { grid-template-columns: 1fr; }
+  .club-compare th, .club-compare td { padding: 0.9rem 0.45rem; }
+  .club-compare .club-dur { width: 24%; }
+  .club-name { font-size: 1.05rem; }
+  .club-compare thead ul { display: none; }
+  .club-now { font-size: 1.15rem; }
+  .club-compare td .btn { display: block; padding: 0.5rem 0.4rem; font-size: 0.8rem; }
+  .club-compare .club-flag { display: block; width: fit-content; margin: 0.3rem 0 0; }
   .club-hero { padding-block: 1.5rem 3rem; gap: 2rem; }
   .club-sec { padding-block: 3.5rem; }
 }

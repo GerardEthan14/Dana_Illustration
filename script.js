@@ -5,7 +5,7 @@ var EN_TEXT = {
   'Mentions légales': 'Legal notice', 'CGV': 'Terms of sale', 'Confidentialité': 'Privacy',
   'Retours & remboursements': 'Returns & refunds', 'Réseaux sociaux': 'Social networks',
   'Informations légales': 'Legal information', 'Fermer': 'Close',
-  'Les abonnements ouvrent bientôt.': 'Subscriptions open soon.', 'dès ': 'from ',
+  'soit ': 'i.e. ', ' par mois': ' per month',
   'Chargement de la boutique…': 'Loading the shop…', 'Bientôt de nouvelles créations 🌿': 'New creations coming soon 🌿',
   'Impossible de charger la boutique pour le moment.': 'The shop cannot be loaded right now.',
   'Impossible de charger les nouveautés.': 'New arrivals cannot be loaded.',
@@ -405,55 +405,60 @@ function parseTag(tag) {
   return { cat: p.label, order: p.order, sub: c.label, subOrder: c.order };
 }
 
-// Page du Refuge Club : chaque formule porte la poignée (handle) de son produit Shopify.
-// Le panier du site ne gère pas les abonnements : le bouton mène à la page du produit dans
-// la boutique Shopify, où l'abonnement (ou l'achat unique) se choisit et se paie. Seul un
-// produit absent de la boutique en ligne Shopify ouvre la fiche comme ailleurs.
-// Une formule dont le produit n'existe pas (ou n'est pas publié) est masquée : l'onglet
-// « À offrir » n'apparaît donc qu'une fois les produits cadeau créés dans Shopify.
+// Page du Refuge Club : un tableau des durées (1, 3, 6 ou 12 mois) pour chaque formule.
+// Chaque case porte la poignée (handle) de son produit Shopify, et pour 3, 6 ou 12 mois le nom
+// de sa variante. Le panier du site ne gère pas les abonnements : le bouton mène à la page du
+// produit dans la boutique Shopify, où l'abonnement (ou l'achat unique) se paie. Le prix barré
+// vaut le prix mensuel de la formule multiplié par le nombre de mois. Une ligne dont la variante
+// n'existe pas encore dans Shopify est masquée.
 function buildClubButtons(root, ui) {
-  var cards = Array.prototype.slice.call(root.querySelectorAll('[data-club-handle]'));
-  var query = cards.map(function (c, i) {
-    return 'p' + i + ': product(handle: ' + JSON.stringify(c.getAttribute('data-club-handle')) +
-      ') { id onlineStoreUrl priceRange { minVariantPrice { amount } } }';
+  var cells = Array.prototype.slice.call(root.querySelectorAll('[data-club-handle]'));
+  var handles = [];
+  cells.forEach(function (c) {
+    [c.getAttribute('data-club-handle'), c.getAttribute('data-club-base')].forEach(function (h) {
+      if (h && handles.indexOf(h) < 0) handles.push(h);
+    });
+  });
+  var query = handles.map(function (h, i) {
+    return 'p' + i + ': product(handle: ' + JSON.stringify(h) +
+      ') { id onlineStoreUrl priceRange { minVariantPrice { amount } } variants(first: 10) { nodes { id title price { amount } } } }';
   }).join(' ');
+  function money(n) { return formatPrice({ variants: [{ price: { amount: n } }] }); }
   storefront('{ ' + query + ' }').then(function (d) {
-    cards.forEach(function (card, i) {
-      var p = d['p' + i];
-      if (!p) { card.hidden = true; return; }
-      var price = card.querySelector('[data-club-price]');
-      if (price) {
-        price.textContent = (card.hasAttribute('data-club-from') ? t('dès ') : '') +
-          formatPrice({ variants: [{ price: { amount: p.priceRange.minVariantPrice.amount } }] });
+    var prod = {};
+    handles.forEach(function (h, i) { prod[h] = d['p' + i]; });
+    cells.forEach(function (cell) {
+      var p = prod[cell.getAttribute('data-club-handle')];
+      var name = cell.getAttribute('data-club-variant');
+      var v = p && name ? p.variants.nodes.filter(function (x) { return x.title === name; })[0] : null;
+      var row = cell.closest('tr');
+      if (!p || (name && !v)) { if (name) row.hidden = true; else cell.classList.add('is-off'); return; }
+      var amount = Number(v ? v.price.amount : p.priceRange.minVariantPrice.amount);
+      cell.querySelector('[data-club-price]').textContent = money(amount);
+      var months = Number(row.getAttribute('data-months') || 1);
+      var base = prod[cell.getAttribute('data-club-base')];
+      var was = cell.querySelector('[data-club-was]');
+      if (was && base) {
+        var full = Number(base.priceRange.minVariantPrice.amount) * months;
+        if (full > amount) was.textContent = money(full);
       }
-      var btn = card.querySelector('[data-club-buy]');
+      var per = cell.querySelector('[data-club-per]');
+      if (per && months > 1) per.textContent = t('soit ') + money(amount / months) + t(' par mois');
+      var btn = cell.querySelector('[data-club-buy]');
       if (p.onlineStoreUrl) {
+        var q = [];
+        if (v) q.push('variant=' + v.id.split('/').pop());
         // la boutique devine le pays seule (parfois mal) : on lui donne celui du site, pour garder le même prix
-        btn.href = p.onlineStoreUrl + (SHOP_COUNTRY ? (p.onlineStoreUrl.indexOf('?') < 0 ? '?' : '&') + 'country=' + SHOP_COUNTRY : '');
+        if (SHOP_COUNTRY) q.push('country=' + SHOP_COUNTRY);
+        btn.href = p.onlineStoreUrl + (q.length ? (p.onlineStoreUrl.indexOf('?') < 0 ? '?' : '&') + q.join('&') : '');
       } else {
         btn.addEventListener('click', function (e) { e.preventDefault(); openProductModal(ui, p.id); });
       }
     });
-    function hasOffers(name) {
-      var panel = root.querySelector('[data-panel="' + name + '"]');
-      return panel && panel.querySelector('[data-club-handle]:not([hidden])');
-    }
-    if (hasOffers('offrir')) root.querySelector('.club-tabs').hidden = false;
-    if (!hasOffers('moi')) {
-      root.querySelector('[data-panel="moi"]').innerHTML = '<p class="club-note">' + t('Les abonnements ouvrent bientôt.') + '</p>';
-    }
   }).catch(function (err) {
     console.error('Abonnements Refuge Club :', err);
   });
 }
-
-// Onglets « Pour moi » / « À offrir » de la page du Refuge Club
-document.querySelectorAll('.club-tabs button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelectorAll('.club-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
-  });
-});
 
 function buildTagShop(root, ui) {
   var kidsOnly = root.getAttribute('data-collection') === KIDS_COLLECTION;
